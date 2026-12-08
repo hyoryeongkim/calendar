@@ -85,8 +85,9 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px
 .ev.sa{background:var(--saBg);color:var(--sa);border-left:3px solid var(--sa)}.ev.cs{background:var(--csBg);color:var(--cs);border-left:3px solid var(--cs)}.ev.ad,.ev.me{background:var(--soft);color:var(--sub)}.ev.me{border-left:3px solid var(--sub);color:var(--ink)}.ev.hol{background:transparent;color:var(--now);cursor:default;font-weight:500}
 .ev b{font-weight:500}.rp{opacity:.8}.et{font-size:11px;opacity:.75;white-space:nowrap}
 .ev{line-height:1.25;padding-top:3px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:4px}
-@media(max-width:600px){.ee{display:none}}
-@media(max-width:600px){.pb{padding:4px 5px;border-left-width:3px}.pb .t1{flex-direction:column;gap:0}.pb .t2{font-size:12px}.pbrow{padding:3px}.ev{font-size:11px;padding:2px 3px}.tm{font-size:11px;padding-right:3px}.pb{font-size:11px}}
+/* 접은 화면: 병원 이름이 잘리지 않게 — 시간 글자는 빼고(위치로 알 수 있음) 이름만, 두 줄까지 */
+@media(max-width:600px){.et,.rp{display:none}.wrap{padding-left:4px;padding-right:4px}#wg{--tw:32px}}
+@media(max-width:600px){.pb{padding:4px 5px;border-left-width:3px}.pb .t1{flex-direction:column;gap:0}.pb .t2{font-size:12px}.pbrow{padding:3px}.ev{font-size:10px;line-height:1.05;padding:0 1px;margin:0 1px;border-bottom:1px solid var(--bg);letter-spacing:-.5px;word-break:break-all;border-left-width:2px!important}.tm{font-size:10px;padding-right:2px;letter-spacing:-.3px}.pb{font-size:11px}}
 </style>
 <main class="wrap">
 <div class="card" id="need" hidden style="margin-bottom:12px"><h2>연결이 필요해요</h2><div>구글 시트 <b>「캘린더 할 일」</b>의 <b>'설정'</b> 탭에 있는 연결 링크를 이 기기에서 한 번만 눌러 주세요.</div></div>
@@ -211,7 +212,7 @@ function errText(e){
   if(c==="bad_key")return"연결 열쇠가 맞지 않아요. '설정' 탭의 연결 링크를 다시 눌러 주세요.";
   if(c==="net")return"인터넷 연결을 확인해 주세요. 잠시 뒤 ↻ 를 눌러 주세요.";
   if(c==="bad_res")return"구글이 잠깐 응답하지 않아요. 잠시 뒤 ↻ 를 눌러 주세요.";
-  return"구글 캘린더를 불러오지 못했어요"+(e&&e.message?": "+e.message:"");
+  return"일정을 불러오지 못했어요"+(e&&e.message?": "+e.message:"");
 }
 function range(){
   if(view!=="month"&&view!=="me"){const s=mon(cur);return[s,add(s,7)]}
@@ -242,7 +243,7 @@ function renderWeek(){
   const ME=view==="me",s=mon(cur),n=showWk?7:5,days=[...Array(n)].map((_,i)=>add(s,i)),today=ds(new Date());if(!ME)wdays=days;
   const S0=ME?420:480,E0=ME?1440:1080,SL=[];for(let m=S0;m<E0;m+=30)SL.push(m);const KS=ME?["me"]:["sa","cs"];
   $("#rng").textContent=wlab(s,days[n-1])+(ME?" 개인":"");
-  const g=$("#wg");g.style.gridTemplateColumns="52px repeat("+n+",minmax(0,1fr))";
+  const g=$("#wg");g.style.gridTemplateColumns="var(--tw,52px) repeat("+n+",minmax(0,1fr))";
   WN=SL.length;
   const PR=SL.length+2;
   let h='<div class="hd" style="grid-row:1;grid-column:1"></div>';
@@ -385,8 +386,7 @@ function openPb(ev,date){
   '<label for="pH">병원</label><input id="pH" maxlength="60" value="'+esc(ev?ev.summary:"")+'">'+
   '<label for="pR">식당</label><input id="pR" maxlength="60" value="'+esc(ev?ev.location:"")+'">'+
   '<label for="pA">금액 (원)</label><input id="pA" inputmode="numeric" value="'+esc(amt?amt[1]:"")+'" placeholder="150,000">'+
-  '<div class="st" style="margin-top:6px">30분 전에 폰 알림이 와요.</div>'+
-  '<div class="msg" id="pmsg"></div><div class="btns">'+(ev?'<button class="del" id="pdel">삭제</button>':'')+'<button id="cx">취소</button><button class="pri" id="sv">저장</button></div>';
+    '<div class="msg" id="pmsg"></div><div class="btns">'+(ev?'<button class="del" id="pdel">삭제</button>':'')+'<button id="cx">취소</button><button class="pri" id="sv">저장</button></div>';
   ov.hidden=false;$("#pH").focus();$("#cx").onclick=close;
   $("#pA").oninput=e=>{const v=e.target.value.replace(/\D/g,"");e.target.value=v?Number(v).toLocaleString("ko-KR"):""};
   $("#sv").onclick=async()=>{
