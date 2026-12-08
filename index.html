@@ -64,7 +64,7 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px
 </header>
 
 <style>
-.wrap{padding:12px max(3vw,12px) 24px}
+.wrap{padding:12px max(3vw,12px) 12px}
 .grid{display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hd{text-align:center;padding:6px 2px;font-size:13px;font-weight:500;background:var(--soft)}.hd.td{color:var(--now)}
@@ -80,7 +80,7 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px
 .pb .t2{display:block;font-weight:700;font-size:13px;margin:1px 0;overflow-wrap:anywhere}
 .pb .t3{display:block;color:var(--sub);font-size:11px;overflow-wrap:anywhere}.add{font-size:12px;color:var(--sub);background:none;border:1px dashed var(--line);min-height:26px;padding:2px}
 .pbrow.mer{background:var(--soft);border-top:1px solid var(--line)!important}
-.cell{height:30px;cursor:pointer}.cell:hover{background:var(--soft)}.cell.h{border-bottom-style:dashed!important}
+.cell{cursor:pointer}.cell:hover{background:var(--soft)}.cell.h{border-bottom-style:dashed!important}
 .ev{border:0;border-radius:6px;padding:2px 6px;font-size:12px;line-height:1.3;text-align:left;overflow:hidden;cursor:pointer;margin:1px 2px;z-index:1;min-height:0;align-self:stretch}
 .ev.sa{background:var(--saBg);color:var(--sa);border-left:3px solid var(--sa)}.ev.cs{background:var(--csBg);color:var(--cs);border-left:3px solid var(--cs)}.ev.ad,.ev.me{background:var(--soft);color:var(--sub)}.ev.me{border-left:3px solid var(--sub);color:var(--ink)}.ev.hol{background:transparent;color:var(--now);cursor:default;font-weight:500}
 .ev b{font-weight:500}.rp{opacity:.8}.et{font-size:11px;opacity:.75;white-space:nowrap}
@@ -124,10 +124,10 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px
 
 <style>
 .tp{display:block}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:normal}
-.tile.on{border:2px solid var(--ink);background:var(--soft)}.tile.td .tn{color:var(--now)}
-.tn{font-weight:700;font-size:14px}.tc{font-size:13px}.tc.sa{color:var(--sa)}.tc.cs{color:var(--cs)}.tc.ot{color:var(--sub)}.tc b{font-size:16px}.tc small{color:var(--sub)}
+.strip{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tile{flex:1 1 0;min-width:46px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;padding:4px 2px;border-radius:10px;background:var(--bg);border:1px solid var(--line);white-space:nowrap;line-height:1.3}
+.tile.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--soft)}.tile.td .tn{color:var(--now)}
+.tn{font-weight:700;font-size:12px}.tn small{font-weight:400;font-size:11px;color:var(--sub);margin-left:2px}.tile.td .tn small{color:inherit}.tc{display:flex;gap:6px;font-size:12px;font-weight:700}.tc .sa{color:var(--sa)}.tc .cs{color:var(--cs)}.tc .ot{color:var(--sub)}.tc .z{opacity:.35;font-weight:400}
 .dpan{max-width:none}
 li .tb{background:none!important;border:1px solid var(--line)!important;min-height:30px!important;padding:2px 8px!important;font-size:12px;color:var(--sub)!important;flex:none}li .tb.del{color:var(--now)!important}li .tb.pri{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
 li.ed{display:flex;gap:6px;align-items:center}li.ed #edIn{flex:1;width:auto!important;height:auto!important;font-size:15px;padding:6px 8px}
@@ -142,7 +142,6 @@ li.ed{display:flex;gap:6px;align-items:center}li.ed #edIn{flex:1;width:auto!impo
 .half form input{font-size:14px;padding:6px 8px}.half form button{padding:4px 10px;min-height:32px}
 .gk{font-size:12px;font-weight:500;padding:6px 0 0 4px;border:0!important}.gk.sa{color:var(--sa)}.gk.cs{color:var(--cs)}
 .card li.it{padding-left:8px}
-@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:8px 10px}}
 .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .card h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
 .card ul{list-style:none;margin:0 0 10px;padding:0}
@@ -244,7 +243,7 @@ function renderWeek(){
   const S0=ME?420:480,E0=ME?1440:1080,SL=[];for(let m=S0;m<E0;m+=30)SL.push(m);const KS=ME?["me"]:["sa","cs"];
   $("#rng").textContent=wlab(s,days[n-1])+(ME?" 개인":"");
   const g=$("#wg");g.style.gridTemplateColumns="52px repeat("+n+",minmax(0,1fr))";
-  g.style.gridTemplateRows="auto repeat("+SL.length+",30px) auto";
+  WN=SL.length;
   const PR=SL.length+2;
   let h='<div class="hd" style="grid-row:1;grid-column:1"></div>';
   days.forEach((d,i)=>{h+='<div class="hd'+(ds(d)===today?" td":"")+'" style="grid-row:1;grid-column:'+(i+2)+'">'+(ME?DAYS[d.getDay()]+'<small>'+(d.getMonth()+1)+'/'+d.getDate()+'</small>':'<button class="dh" data-dayk="'+ds(d)+'" title="이날 할 일 보기">'+DAYS[d.getDay()]+'<small>'+(d.getMonth()+1)+'/'+d.getDate()+'</small><span class="cnt" data-cnt="'+ds(d)+'"></span></button>')+'</div>'});
@@ -272,9 +271,13 @@ function renderWeek(){
       const s0=o.t.s,s1=o.t.e;
       h+='<button class="ev '+o.k+'" data-ev="'+o.k+'|'+esc(o.e.id)+'" title="'+esc(o.e.summary||"")+'" style="'+cst(o.e)+'grid-row:'+(o.r0+2)+'/'+(o.r1+2)+';grid-column:'+(i+2)+';width:calc('+w+'% - 4px);margin-left:calc('+(o.l*w)+'% + 2px)"><b>'+esc(o.e.summary||"(제목 없음)")+'</b> <span class="et">'+hm(s0.getHours()*60+s0.getMinutes())+'<span class="ee">–'+hm(s1.getHours()*60+s1.getMinutes())+'</span></span>'+(o.e.recurringEventId?' <span class="rp">↻</span>':'')+'</button>'});
   });
-  g.innerHTML=h;
+  g.innerHTML=h;fitWeek();
   if(!ME){const wk=ds(s);if(wk!==loadedKey)subTodos(wk);else drawTodos()}
 }
+// 주간 시간표를 스크롤 없이 한 화면에 맞춘다(칸 높이 18~30).
+let WN=20;function fitWeek(){const g=$("#wg");if(!g||!g.firstChild||!g.offsetParent)return;const rows=h=>{g.style.gridTemplateRows="auto repeat("+WN+","+h+"px) auto"};rows(30);
+  const avail=innerHeight-(g.getBoundingClientRect().top+scrollY)-12,over=g.offsetHeight-avail;if(over>0)rows(Math.max(18,Math.floor(30-over/WN)))}
+addEventListener("resize",fitWeek);
 function renderTodoPage(){
   const s=mon(cur),n=showWk?7:5,days=[...Array(n)].map((_,i)=>add(s,i));wdays=days;
   $("#rng").textContent=wlab(s,days[n-1]);
@@ -436,7 +439,8 @@ function drawTodos0(){
   const all=[...keys,...extra,""];if(selDay===null||!all.includes(selDay))selDay=keys.includes(today)?today:(keys[0]||"");
   const cn=(dk,k)=>{const g=A.filter(o=>(o.t.day||"")===dk&&o.k===k);return{n:g.length,d:g.filter(o=>o.t.done).length}};
   const tile=dk=>{const a=cn(dk,"wa"),b=cn(dk,"wb"),c3=cn(dk,"etc");
-    return'<button class="tile'+(dk===selDay?" on":"")+(dk===today?" td":"")+'" data-sel="'+dk+'"><span class="tn">'+(dk?dlab(dk):"요일 상관없이")+'</span><span class="tc sa">'+esc(NAME.sa)+' <b>'+a.n+'</b>건'+(a.n?' <small>('+a.d+' 완료)</small>':'')+'</span><span class="tc cs">'+esc(NAME.cs)+' <b>'+b.n+'</b>건'+(b.n?' <small>('+b.d+' 완료)</small>':'')+'</span>'+(c3.n?'<span class="tc ot">기타 <b>'+c3.n+'</b>건 <small>('+c3.d+' 완료)</small></span>':'')+'</button>'};
+    const nb=(c,o)=>'<span class="'+c+(o.n?'':' z')+'">'+o.n+'</span>',lab=dk?dlab(dk).split(" "):["요일","없음"],full=(dk?dlab(dk):"요일 상관없이")+" · "+NAME.sa+" "+a.n+"건("+a.d+" 완료) · "+NAME.cs+" "+b.n+"건("+b.d+" 완료)"+(c3.n?" · 기타 "+c3.n+"건":"");
+    return'<button class="tile'+(dk===selDay?" on":"")+(dk===today?" td":"")+'" data-sel="'+dk+'" title="'+esc(full)+'" aria-label="'+esc(full)+'"><span class="tn">'+lab[0]+'<small>'+lab[1]+'</small></span><span class="tc">'+nb("sa",a)+nb("cs",b)+(c3.n?nb("ot",c3):"")+'</span></button>'};
   const g=A.filter(o=>(o.t.day||"")===selDay);
   const hos=k=>{const set=[];if(k==="etc")return set;(k==="wa"?evs.sa.concat(evs.pb):evs.cs).forEach(e=>{const t=evTime(e);if(!selDay||ds(t.s)!==selDay)return;const n=hname(e.summary);if(n&&isHos(n)&&!set.includes(n))set.push(n)});set.push("기타");return set};
   const part=(k,c,nm)=>{const s=g.filter(o=>o.k===k),hs=hos(k);hsel[k]=hsel[k].filter(x=>hs.includes(x));
@@ -449,7 +453,7 @@ function drawTodos0(){
     '<div class="tpf"><label for="tpD" class="st">요일</label><select id="tpD" aria-label="요일">'+all.map(d=>'<option value="'+d+'"'+(d===selDay?" selected":"")+'>'+(d?dlab(d):"요일 없음")+'</option>').join("")+'</select></div>'+
     part("wa","sa",esc(NAME.sa))+part("wb","cs",esc(NAME.cs))+(g.some(o=>o.k==="etc")?part("etc","ot","기타"):"")+'</div>';
   keys.forEach(dk=>{const el=document.querySelector('[data-cnt="'+dk+'"]');if(!el)return;
-    const a=[...todos.wa,...todos.wb,...todos.etc].filter(t=>t.day===dk);el.textContent=a.length?a.filter(t=>t.done).length+"/"+a.length:"";el.classList.toggle("ok",a.length>0&&a.every(t=>t.done))});
+    const a=[...todos.wa,...todos.wb,...todos.etc].filter(t=>t.day===dk);el.textContent=a.length?a.filter(t=>t.done).length+"/"+a.length:"";el.classList.toggle("ok",a.length>0&&a.every(t=>t.done))});fitWeek();
   if(openDayK&&!ov.hidden)fillDay();
 }
 function openDay(k){
